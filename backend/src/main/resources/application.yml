@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/skylink}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+
+jwt:
+  secret: ${JWT_SECRET:dGhpcy1pcy1hLXZlcnktc2VjdXJlLWtleS1mb3Itc2t5bGluay1qd3QtYXV0aGVudGljYXRpb24=}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+skylink:
+  mikrotik:
+    host: ${MIKROTIK_HOST:192.168.56.10}
+    port: ${MIKROTIK_PORT:8728}
+    username: ${MIKROTIK_USER:admin}
+    password: ${MIKROTIK_PASS:}
+    enabled: ${MIKROTIK_ENABLED:true}
